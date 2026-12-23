@@ -1,6 +1,6 @@
 Pod::Spec.new do |spec|
   spec.name         = "SwiftUITabPager"
-  spec.version      = "4.1.2"
+  spec.version      = "4.1.3"
   spec.summary      = "A SwiftUI tab paging library for iOS."
   spec.description  = <<-DESC
                       SwiftUITabPager provides a customizable tab pager for SwiftUI applications. It supports both fixed and scrollable tab layouts, id-based selection with per-tab state preservation, and extensive styling options for tab buttons and indicators.
