@@ -82,13 +82,19 @@ class PageTabViewController<Content: View>: UIPageViewController,
         guard let scrollView = pageScrollView else { return }
 
         scrollViewObservation = scrollView.observe(\.contentOffset, options: [.new]) { [weak self] scrollView, _ in
-            guard let self = self, !self.isProgrammaticTransition else { return }
-            let width = scrollView.frame.width
-            guard width > 0 else { return }
-            let progress = (scrollView.contentOffset.x - width) / width
-            let clamped = min(max(progress, -1), 1)
-            self.onScrollProgressChanged?(clamped)
+            // UIKit moves the offset on the main thread, KVO just cannot say so
+            MainActor.assumeIsolated {
+                self?.reportScrollProgress(of: scrollView)
+            }
         }
+    }
+
+    private func reportScrollProgress(of scrollView: UIScrollView) {
+        guard !isProgrammaticTransition else { return }
+        let width = scrollView.frame.width
+        guard width > 0 else { return }
+        let progress = (scrollView.contentOffset.x - width) / width
+        onScrollProgressChanged?(min(max(progress, -1), 1))
     }
 
     // Reverse lookup of a cached view controller's index

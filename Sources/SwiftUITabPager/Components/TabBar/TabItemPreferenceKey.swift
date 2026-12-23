@@ -10,7 +10,7 @@ enum CoordinateSpaces {
 struct TabButtonPreferenceKey: PreferenceKey {
 
     /// Default value is an empty dictionary of index-to-frame mappings.
-    static var defaultValue: [Int: CGRect] = [:]
+    static let defaultValue: [Int: CGRect] = [:]
 
     static func reduce(
         value: inout [Int: CGRect],

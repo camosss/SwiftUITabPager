@@ -1,6 +1,6 @@
 # SwiftUITabPager
 
-![Swift Version](https://img.shields.io/badge/Swift-5.5-orange.svg)
+![Swift Version](https://img.shields.io/badge/Swift-5.9%20%7C%206-orange.svg)
 ![Release Version](https://img.shields.io/badge/Release-4.1.2-blue.svg)
 ![Platform](https://img.shields.io/badge/Platform-iOS%2015.0%2B-lightgrey.svg)
 ![SPM](https://img.shields.io/badge/SPM-compatible-green.svg)
@@ -82,7 +82,7 @@ A `TabPager` is a vertical stack of three parts. Each part maps to the API that 
 ## 💥 Requirements
 
 - iOS 15.0+
-- Swift 5.5+
+- Swift 5.9+ (compiles in Swift 6 language mode)
 - Xcode 15.0+
 
 <br>

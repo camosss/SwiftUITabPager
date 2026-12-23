@@ -8,6 +8,7 @@ import SwiftUI
 /// labels at their natural size and say so.
 ///
 /// In release builds this modifier does nothing.
+@MainActor
 struct FixedTabBarOverflowCheck<Label: View>: ViewModifier {
 
     let labelBuilders: [(TabState) -> Label]
@@ -64,7 +65,7 @@ struct FixedTabBarOverflowCheck<Label: View>: ViewModifier {
 
 #if DEBUG
 struct NaturalLabelWidthPreferenceKey: PreferenceKey {
-    static var defaultValue: CGFloat = 0
+    static let defaultValue: CGFloat = 0
     static func reduce(value: inout CGFloat, nextValue: () -> CGFloat) {
         value = max(value, nextValue())
     }
