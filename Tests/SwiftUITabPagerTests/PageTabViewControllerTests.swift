@@ -2,6 +2,7 @@ import XCTest
 import SwiftUI
 @testable import SwiftUITabPager
 
+@MainActor
 private func makeController(
     ids: [AnyHashable],
     isSwipeEnabled: Bool = true
@@ -15,6 +16,7 @@ private func makeController(
 
 // MARK: - PageView DataSource
 
+@MainActor
 final class PageTabDataSourceTests: XCTestCase {
 
     func test_dataSource_neighborsResolveFromGivenViewController() {
@@ -69,6 +71,7 @@ final class PageTabDataSourceTests: XCTestCase {
 
 // MARK: - Swipe Toggle
 
+@MainActor
 final class SwipeToggleTests: XCTestCase {
 
     private func pageScrollView(of controller: UIViewController) -> UIScrollView? {
@@ -100,6 +103,7 @@ final class SwipeToggleTests: XCTestCase {
 
 // MARK: - Item ID Based Cache
 
+@MainActor
 final class ItemIDCacheTests: XCTestCase {
 
     private func testContent(_ index: Int) -> Text {
@@ -185,6 +189,7 @@ final class ItemIDCacheTests: XCTestCase {
 
 /// Checks the page that is actually on screen, not just the cache, when the
 /// selected item moves to another position
+@MainActor
 final class DisplayedPageTests: XCTestCase {
 
     private func testContent(_ index: Int) -> Text {
@@ -248,6 +253,7 @@ final class DisplayedPageTests: XCTestCase {
 
 /// UIPageViewController keeps the neighbors it already asked for and only drops
 /// them when its pages are set again
+@MainActor
 final class NeighborRefreshTests: XCTestCase {
 
     private final class SpyController: PageTabViewController<Text> {

@@ -9,6 +9,7 @@ private struct Item: Identifiable, Equatable {
 // MARK: - Style Modifiers
 
 /// Imports the module without @testable — these must be reachable by users
+@MainActor
 final class StyleModifierTests: XCTestCase {
 
     func test_styleValuesAndParameters_configureTheSamePager() {
@@ -35,6 +36,7 @@ final class StyleModifierTests: XCTestCase {
 
 // MARK: - onTabChanged
 
+@MainActor
 final class OnTabChangedTests: XCTestCase {
 
     private final class Model: ObservableObject {
@@ -62,10 +64,9 @@ final class OnTabChangedTests: XCTestCase {
 
     private var window: UIWindow?
 
-    override func tearDown() {
+    override func tearDown() async throws {
         window?.isHidden = true
         window = nil
-        super.tearDown()
     }
 
     private func show(_ model: Model) {

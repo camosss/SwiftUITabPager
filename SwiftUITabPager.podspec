@@ -10,7 +10,7 @@ Pod::Spec.new do |spec|
   spec.author       = { "HoSung Kang" => "camosss777@gmail.com" }
   spec.platform     = :ios, "15.0"
   spec.source       = { :git => "https://github.com/camosss/SwiftUITabPager.git", :tag => spec.version.to_s }
-  spec.swift_version = "5.5"
+  spec.swift_version = "5.9"
   spec.source_files  = "Sources/SwiftUITabPager/**/*.{swift}"
   spec.frameworks    = "SwiftUI"
   spec.requires_arc = true
