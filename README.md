@@ -543,6 +543,8 @@ Issues and pull requests are welcome. If you find a bug or want a feature, pleas
 
 ## 💥 About
 
+API reference: [Swift Package Index](https://swiftpackageindex.com/camosss/SwiftUITabPager/documentation).
+
 Created and maintained by [camosss](https://github.com/camosss).
 
 <br>
