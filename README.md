@@ -23,6 +23,7 @@ Each page is cached by its item `id`, so tabs keep their scroll position and int
 
 ## Contents
 
+- [Why SwiftUITabPager](#-why-swiftuitabpager)
 - [Features](#-features)
 - [Anatomy](#-anatomy)
 - [Requirements](#-requirements)
@@ -33,6 +34,20 @@ Each page is cached by its item `id`, so tabs keep their scroll position and int
 - [Contributing](#-contributing)
 - [About](#-about)
 - [License](#-license)
+
+<br>
+
+## 💥 Why SwiftUITabPager
+
+| | SwiftUITabPager | `TabView` + `.page` | [PagerTabStripView](https://github.com/xmartlabs/PagerTabStripView) 4.0 | [SwiftUIPager](https://github.com/fermoya/SwiftUIPager) 2.5 |
+|---|---|---|---|---|
+| **Tab bar above the pages** | Built in | Page dots only | Built in | None, pager only |
+| **Pages come from** | `[Item]` | Child views | Child views with `.pagerTabItem(tag:)` | A data collection |
+| **Selection** | Item id | Tag | Tag | Page index |
+| **Paging** | `UIPageViewController` | System | SwiftUI `DragGesture` | SwiftUI `DragGesture` |
+| **Minimum iOS** | 15 | 14 | 16 | 13 |
+
+Pick it when the tab list is data that can change while the screen is open. For a fixed set of full-screen pages without a tab bar, the system `TabView` is enough. For carousels, vertical paging or looping, look at SwiftUIPager.
 
 <br>
 
