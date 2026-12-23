@@ -475,6 +475,7 @@ let separator = TabBarSeparatorStyle(color: .gray.opacity(0.3), height: 1)
 ### onTabChanged
 - Observe changes of the selected item via callback.
 - Keyed to the item's id — reordering tabs doesn't fire it unless the selected item actually changes.
+- Starting from a `nil` selection, it fires once when the first tab is selected automatically. A preset id is not a change, so it doesn't fire for that.
 
 ```swift
 .onTabChanged { item in

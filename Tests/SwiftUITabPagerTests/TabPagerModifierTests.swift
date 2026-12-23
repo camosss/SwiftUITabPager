@@ -32,3 +32,81 @@ final class StyleModifierTests: XCTestCase {
         )
     }
 }
+
+// MARK: - onTabChanged
+
+final class OnTabChangedTests: XCTestCase {
+
+    private final class Model: ObservableObject {
+        @Published var selection: String?
+        @Published var items = [Item(id: "a"), Item(id: "b"), Item(id: "c")]
+        var changes: [String] = []
+
+        init(selection: String?) {
+            self.selection = selection
+        }
+    }
+
+    private struct Host: View {
+        @ObservedObject var model: Model
+
+        var body: some View {
+            TabPager(selection: $model.selection, items: model.items) { item in
+                Text(item.id)
+            } label: { item, _ in
+                Text(item.id)
+            }
+            .onTabChanged { model.changes.append($0.id) }
+        }
+    }
+
+    private var window: UIWindow?
+
+    override func tearDown() {
+        window?.isHidden = true
+        window = nil
+        super.tearDown()
+    }
+
+    private func show(_ model: Model) {
+        let window = UIWindow(frame: CGRect(x: 0, y: 0, width: 390, height: 844))
+        window.rootViewController = UIHostingController(rootView: Host(model: model))
+        window.makeKeyAndVisible()
+        self.window = window
+        settle()
+    }
+
+    private func settle() {
+        window?.layoutIfNeeded()
+        RunLoop.main.run(until: Date().addingTimeInterval(0.3))
+    }
+
+    func test_nilSelection_reportsAutomaticallySelectedFirstItem() {
+        let model = Model(selection: nil)
+        show(model)
+
+        XCTAssertEqual(model.selection, "a")
+        XCTAssertEqual(model.changes, ["a"])
+    }
+
+    func test_presetSelection_reportsOnlyLaterChanges() {
+        let model = Model(selection: "b")
+        show(model)
+        XCTAssertEqual(model.changes, [])
+
+        model.selection = "c"
+        settle()
+        XCTAssertEqual(model.changes, ["c"])
+    }
+
+    func test_reorder_isNotReported() {
+        let model = Model(selection: "b")
+        show(model)
+
+        model.items.reverse()
+        settle()
+
+        XCTAssertEqual(model.selection, "b")
+        XCTAssertEqual(model.changes, [])
+    }
+}

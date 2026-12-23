@@ -117,11 +117,11 @@ where Item: Identifiable & Equatable, Content: View, Label: View {
             // the captured `items` here is still the previous array
             resolveSelection(in: newItems)
         }
-        .onChangeCompat(of: selection.wrappedValue) { _ in
+        .onChangeCompat(of: selection.wrappedValue) { newID in
             // Keyed to the id, not the index — reordering items moves the
             // selected tab's position without changing which item is selected
-            if let id = selection.wrappedValue,
-               let item = items.first(where: { $0.id == id }) {
+            if let newID,
+               let item = items.first(where: { $0.id == newID }) {
                 onTabChanged?(item)
             }
         }
@@ -236,7 +236,9 @@ public extension TabPager {
         return new
     }
 
-    /// Modifier to observe changes of the selected item
+    /// Modifier to observe changes of the selected item.
+    /// Fires for the first tab selected automatically from a nil selection,
+    /// but not for an id that was preset
     func onTabChanged(_ action: @escaping (Item) -> Void) -> Self {
         var new = self
         new.onTabChanged = action
