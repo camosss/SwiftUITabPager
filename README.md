@@ -4,7 +4,7 @@
 [![Release Version](https://img.shields.io/github/v/release/camosss/SwiftUITabPager?label=Release&color=blue)](https://github.com/camosss/SwiftUITabPager/releases)
 ![Platform](https://img.shields.io/badge/Platform-iOS%2015.0%2B-lightgrey.svg)
 ![SPM](https://img.shields.io/badge/SPM-compatible-green.svg)
-![CocoaPods](https://img.shields.io/badge/CocoaPods-compatible-green.svg)
+![CocoaPods](https://img.shields.io/badge/CocoaPods-4.1.2%20%28final%29-lightgrey.svg)
 [![CI](https://github.com/camosss/SwiftUITabPager/actions/workflows/ci.yml/badge.svg)](https://github.com/camosss/SwiftUITabPager/actions/workflows/ci.yml)
 
 A data-driven SwiftUI tab pager — built for tab lists that come from an API and change at runtime. iOS 15+.
@@ -112,6 +112,8 @@ https://github.com/camosss/SwiftUITabPager.git
 ```
 
 ### CocoaPods
+
+> [CocoaPods Trunk is read-only](https://blog.cocoapods.org/CocoaPods-Specs-Repo/), so 4.1.2 is the last version on CocoaPods. 4.2.0 and later, including the tab reordering fix, are not published there — use Swift Package Manager to get them.
 
 Add to your `Podfile`
 

@@ -4,6 +4,8 @@ Versions follow [Semantic Versioning](https://semver.org). Releases before 4.0.0
 
 ## 4.2.0 (2026-12-23)
 
+Not published to CocoaPods Trunk (read-only since 2026-12-02).
+
 ### Fixed
 
 - Reordering the tabs, or adding or removing one in front of the selected tab, no longer flashes another page before sliding back to the selected one.
