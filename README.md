@@ -1,7 +1,7 @@
 # SwiftUITabPager
 
 ![Swift Version](https://img.shields.io/badge/Swift-5.9%20%7C%206-orange.svg)
-![Release Version](https://img.shields.io/badge/Release-4.1.2-blue.svg)
+[![Release Version](https://img.shields.io/github/v/release/camosss/SwiftUITabPager?label=Release&color=blue)](https://github.com/camosss/SwiftUITabPager/releases)
 ![Platform](https://img.shields.io/badge/Platform-iOS%2015.0%2B-lightgrey.svg)
 ![SPM](https://img.shields.io/badge/SPM-compatible-green.svg)
 ![CocoaPods](https://img.shields.io/badge/CocoaPods-compatible-green.svg)
@@ -528,6 +528,8 @@ TabPager(selection: $selection, items: items) { item in
     Text(item.title).foregroundColor(state.isSelected ? .blue : .gray)
 }
 ```
+
+There is no 3.x release. The id-based API was prepared as 3.0 and shipped as 4.0, together with the rename from TabPagerX. See the [changelog](https://github.com/camosss/SwiftUITabPager/blob/main/CHANGELOG.md) for every 4.x change.
 
 Also make sure your items use **stable ids** — replace `let id = UUID()` with an identity from your data (e.g. a server id or a constant string).
 
