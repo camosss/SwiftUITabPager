@@ -143,8 +143,10 @@ final class ItemIDCacheTests: XCTestCase {
 
         controller.updateTabData(itemIDs: ["b", "a"], content: testContent)
 
-        // Index 0 now holds item b — its cached page must move with the id
-        XCTAssertEqual(controller.viewControllers?.first, pageB)
+        // Item a is still selected and now sits at index 1 — b's cached page
+        // must be the one in front of it
+        XCTAssertEqual(controller.viewControllers?.first, pageA)
+        XCTAssertEqual(controller.pageViewController(controller, viewControllerBefore: pageA), pageB)
     }
 
     func test_shrinkItems_clampsSelectedIndex() {
@@ -176,5 +178,120 @@ final class ItemIDCacheTests: XCTestCase {
         controller.updateTabData(itemIDs: ["a", "b", "c"], content: testContent)
 
         XCTAssertEqual(controller.viewControllers?.first, first)
+    }
+}
+
+// MARK: - Displayed Page
+
+/// Checks the page that is actually on screen, not just the cache, when the
+/// selected item moves to another position
+final class DisplayedPageTests: XCTestCase {
+
+    private func testContent(_ index: Int) -> Text {
+        Text("\(index)")
+    }
+
+    /// Starts on `index` directly, so no transition is running when data changes
+    private func makeController(ids: [AnyHashable], selecting index: Int) -> PageTabViewController<Text> {
+        PageTabViewController(
+            content: testContent,
+            itemIDs: ids,
+            isSwipeEnabled: true,
+            initialIndex: index
+        )
+    }
+
+    func test_reorder_keepsSelectedPageOnScreen() {
+        let controller = makeController(ids: ["a", "b", "c"], selecting: 2)
+        let pageC = controller.viewControllers?.first
+
+        for (ids, expected) in [(["c", "a", "b"], 0), (["b", "c", "a"], 1), (["a", "b", "c"], 2)] {
+            controller.updateTabData(itemIDs: ids, content: testContent)
+
+            XCTAssertEqual(controller.viewControllers?.first, pageC, "\(ids)")
+            XCTAssertEqual(controller.selectedIndex, expected, "\(ids)")
+        }
+    }
+
+    func test_removeBeforeSelected_keepsSelectedPageOnScreen() {
+        let controller = makeController(ids: ["a", "b", "c", "d"], selecting: 2)
+        let pageC = controller.viewControllers?.first
+
+        controller.updateTabData(itemIDs: ["b", "c", "d"], content: testContent)
+
+        XCTAssertEqual(controller.viewControllers?.first, pageC)
+        XCTAssertEqual(controller.selectedIndex, 1)
+    }
+
+    func test_insertBeforeSelected_keepsSelectedPageOnScreen() {
+        let controller = makeController(ids: ["a", "b"], selecting: 0)
+        let pageA = controller.viewControllers?.first
+
+        controller.updateTabData(itemIDs: ["x", "a", "b"], content: testContent)
+
+        XCTAssertEqual(controller.viewControllers?.first, pageA)
+        XCTAssertEqual(controller.selectedIndex, 1)
+    }
+
+    func test_removeSelected_fallsBackToClampedIndex() {
+        let controller = makeController(ids: ["a", "b", "c"], selecting: 2)
+        let pageC = controller.viewControllers?.first
+
+        controller.updateTabData(itemIDs: ["a", "b"], content: testContent)
+
+        XCTAssertNotEqual(controller.viewControllers?.first, pageC)
+        XCTAssertEqual(controller.selectedIndex, 1)
+    }
+}
+
+// MARK: - Neighbor Refresh
+
+/// UIPageViewController keeps the neighbors it already asked for and only drops
+/// them when its pages are set again
+final class NeighborRefreshTests: XCTestCase {
+
+    private final class SpyController: PageTabViewController<Text> {
+        private(set) var setCount = 0
+
+        override func setViewControllers(
+            _ viewControllers: [UIViewController]?,
+            direction: UIPageViewController.NavigationDirection,
+            animated: Bool,
+            completion: ((Bool) -> Void)? = nil
+        ) {
+            setCount += 1
+            super.setViewControllers(
+                viewControllers, direction: direction, animated: animated, completion: completion
+            )
+        }
+    }
+
+    private func testContent(_ index: Int) -> Text {
+        Text("\(index)")
+    }
+
+    private func setCount(updating ids: [AnyHashable], to newIDs: [AnyHashable], selecting index: Int) -> Int {
+        let controller = SpyController(
+            content: testContent, itemIDs: ids, isSwipeEnabled: true, initialIndex: index
+        )
+        let page = controller.viewControllers?.first
+        let before = controller.setCount
+
+        controller.updateTabData(itemIDs: newIDs, content: testContent)
+
+        XCTAssertEqual(controller.viewControllers?.first, page)
+        return controller.setCount - before
+    }
+
+    func test_neighborsSwapped_setsPageAgain() {
+        XCTAssertEqual(setCount(updating: ["a", "b", "c"], to: ["c", "b", "a"], selecting: 1), 1)
+    }
+
+    func test_appendAfterLastSelected_setsPageAgain() {
+        XCTAssertEqual(setCount(updating: ["a", "b"], to: ["a", "b", "c"], selecting: 1), 1)
+    }
+
+    func test_neighborsUnchanged_leavesPageAlone() {
+        XCTAssertEqual(setCount(updating: ["a", "b", "c"], to: ["a", "b", "c", "d"], selecting: 1), 0)
     }
 }
