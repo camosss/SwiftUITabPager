@@ -2,7 +2,7 @@
 
 Versions follow [Semantic Versioning](https://semver.org). Releases before 4.0.0 are available as [tags](https://github.com/camosss/SwiftUITabPager/tags).
 
-## 4.1.3 (2026-12-23)
+## 4.2.0 (2026-12-23)
 
 ### Fixed
 
