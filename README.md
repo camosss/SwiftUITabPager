@@ -362,6 +362,10 @@ open Example/SwiftUITabPagerSample/SwiftUITabPagerSample.xcodeproj
 
 // With spacing and padding
 .tabBarLayoutConfig(buttonSpacing: 8, sidePadding: 12)
+
+// Or share one value between pagers
+let barLayout = TabBarLayoutConfig(buttonSpacing: 8, sidePadding: 12)
+.tabBarLayoutConfig(barLayout)
 ```
 
 <br>
@@ -454,6 +458,10 @@ open Example/SwiftUITabPagerSample/SwiftUITabPagerSample.xcodeproj
     horizontalPadding: 16,
     isHidden: false
 )
+
+// Or share one value between pagers — .none removes the separator
+let separator = TabBarSeparatorStyle(color: .gray.opacity(0.3), height: 1)
+.tabBarSeparator(separator)
 ```
 
 <p align="center">
