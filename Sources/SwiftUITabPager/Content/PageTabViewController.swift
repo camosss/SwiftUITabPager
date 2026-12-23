@@ -142,13 +142,30 @@ class PageTabViewController<Content: View>: UIPageViewController,
             return
         }
 
+        // Follow the selected item to its new position — reusing the old index
+        // would flash whichever item landed there. Clamp only when it is gone
+        let oldNeighbors = neighborIDs(of: selectedIndex, in: oldIDs)
         let clamped = min(max(selectedIndex, 0), itemIDs.count - 1)
-        selectedIndex = clamped
+        if oldIDs.indices.contains(selectedIndex),
+           let moved = itemIDs.firstIndex(of: oldIDs[selectedIndex]) {
+            selectedIndex = moved
+        } else {
+            selectedIndex = clamped
+        }
 
-        let target = getViewController(at: clamped)
-        if viewControllers?.first !== target {
+        let target = getViewController(at: selectedIndex)
+        // UIPageViewController keeps the neighbors it already asked for. Setting
+        // the page again, even the same one, makes it ask for them anew —
+        // otherwise the next swipe lands on a neighbor from the old order
+        if viewControllers?.first !== target
+            || oldNeighbors != neighborIDs(of: selectedIndex, in: itemIDs) {
             setViewControllers([target], direction: .forward, animated: false)
         }
+    }
+
+    // Ids right before and after the given index, nil past either end
+    private func neighborIDs(of index: Int, in ids: [AnyHashable]) -> [AnyHashable?] {
+        [index - 1, index + 1].map { ids.indices.contains($0) ? ids[$0] : nil }
     }
 
     // Handles programmatic page transitions
