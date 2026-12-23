@@ -14,4 +14,9 @@ public struct TabBarLayoutConfig: Sendable {
         buttonSpacing: 0,
         sidePadding: 0
     )
+
+    public init(buttonSpacing: CGFloat = 0, sidePadding: CGFloat = 0) {
+        self.buttonSpacing = buttonSpacing
+        self.sidePadding = sidePadding
+    }
 }

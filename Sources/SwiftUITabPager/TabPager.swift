@@ -190,6 +190,13 @@ public extension TabPager {
         return new
     }
 
+    /// Modifier to apply a shared TabBar layout configuration
+    func tabBarLayoutConfig(_ config: TabBarLayoutConfig) -> Self {
+        var new = self
+        new.layoutConfig = config
+        return new
+    }
+
     /// Modifier to customize TabBar layout configuration
     func tabBarLayoutConfig(
         buttonSpacing: CGFloat = 0,
@@ -257,6 +264,13 @@ public extension TabPager {
     func contentSwipeEnabled(_ enabled: Bool) -> Self {
         var new = self
         new.isSwipeEnabled = enabled
+        return new
+    }
+
+    /// Modifier to apply a shared separator style (e.g. `.none`)
+    func tabBarSeparator(_ style: TabBarSeparatorStyle) -> Self {
+        var new = self
+        new.separatorStyle = style
         return new
     }
 
